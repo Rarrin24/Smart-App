@@ -4,41 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>MaternalGuard | Your health record</title>
+  <title>El Roi Maternal | Your health record</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #18352f; background: #f5f8f6; }
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #35434A; background: #F7F2E9; }
     * { box-sizing: border-box; }
     body { margin: 0; font-size: 1rem; line-height: 1.6; }
-    a { color: #145b4b; text-underline-offset: .18em; }
-    a:focus-visible { outline: 3px solid #126b8e; outline-offset: 3px; border-radius: 2px; }
+    a { color: #07566A; text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #07566A; outline-offset: 3px; border-radius: 2px; }
     .skip-link { position: absolute; left: -9999px; top: .5rem; z-index: 5; padding: .6rem; background: white; }
     .skip-link:focus { left: .5rem; }
-    header { background: #e8f1ec; border-bottom: 1px solid #cbd9d1; }
+    header { background: #07566A; color: #FFFFFF; border-bottom: 4px solid #C77D5B; }
     .header-inner, main, footer { width: min(100% - 2rem, 64rem); margin: 0 auto; }
     .header-inner { padding: 1.15rem 0; }
-    .brand { margin: 0; font-size: 1.4rem; font-weight: 750; letter-spacing: .01em; }
-    .tagline { margin: .1rem 0 0; color: #36574d; }
+    .brand { margin: 0; color: #FFFFFF; font-size: 1.45rem; font-weight: 800; letter-spacing: .08em; }
+    .brand-message { margin: .1rem 0; color: #FFFFFF; font-size: 1.06rem; font-weight: 650; }
+    .tagline { margin: .1rem 0 0; color: #E6F0F1; }
     main { padding: 1.5rem 0 2.5rem; }
     h1 { margin: 0 0 .25rem; font-size: clamp(1.65rem, 5vw, 2.2rem); line-height: 1.25; }
     h2 { margin: 0 0 .7rem; font-size: 1.3rem; line-height: 1.35; }
     h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
-    section { margin: 1.25rem 0; padding: clamp(1rem, 3vw, 1.5rem); background: #fff; border: 1px solid #cbd9d1; border-radius: .75rem; }
+    section { margin: 1.25rem 0; padding: clamp(1rem, 3vw, 1.5rem); background: #FFFFFF; border: 1px solid #D8D2C7; border-radius: .75rem; }
     .intro { margin: 0 0 1rem; color: #36574d; }
     .identity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; margin: 0; }
-    .identity-item { padding: .8rem; background: #f6f9f7; border-radius: .5rem; }
+    .identity-item { padding: .8rem; background: #F7F2E9; border-radius: .5rem; }
     dt { font-weight: 650; }
     dd { margin: .12rem 0 0; overflow-wrap: anywhere; }
     .measurement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .8rem; margin: 1rem 0 0; }
-    .measurement { margin: 0; padding: 1rem; border: 1px solid #d4dfd9; border-radius: .6rem; }
+    .measurement { margin: 0; padding: 1rem; border: 1px solid #D8D2C7; border-radius: .6rem; }
     .measurement dd { font-size: 1.15rem; font-weight: 650; }
-    .date { display: block; margin-top: .2rem; font-size: .92rem; font-weight: 400; color: #435b52; }
-    .status { margin: .75rem 0; padding: .75rem 1rem; border-left: .25rem solid #315f50; background: #edf5f0; }
+    .date { display: block; margin-top: .2rem; font-size: .92rem; font-weight: 400; color: #35434A; }
+    .status { margin: .75rem 0; padding: .75rem 1rem; border-left: .25rem solid #07566A; background: #EEF4F0; }
     .error { border-left-color: #822c2c; background: #fff2f0; color: #542020; }
-    .planned { display: inline-block; margin: .3rem 0 .6rem; padding: .12rem .5rem; border: 1px solid #49685b; border-radius: 999px; font-size: .86rem; font-weight: 650; }
+    .planned { display: inline-block; margin: .3rem 0 .6rem; padding: .12rem .5rem; border: 1px solid #07566A; border-radius: 999px; font-size: .86rem; font-weight: 650; }
     ul { padding-left: 1.3rem; }
     li + li { margin-top: .25rem; }
-    .safety { border-color: #b9c9c0; background: #f0f5f2; }
+    .safety { border-color: #b9c9c0; background: #EEF4F0; }
     footer { padding: 0 0 2rem; }
     [hidden] { display: none !important; }
     @media (max-width: 32rem) { .header-inner, main, footer { width: min(100% - 1rem, 64rem); } main { padding-top: 1rem; } }
@@ -48,7 +49,8 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <div class="header-inner">
-      <p class="brand">MaternalGuard</p>
+      <p class="brand">El Roi Maternal</p>
+      <p class="brand-message">Seen. Heard. Supported.</p>
       <p class="tagline">Your Voice. Your Health. Your Follow-Up.</p>
     </div>
   </header>
@@ -91,30 +93,30 @@
       <section aria-labelledby="voice-heading">
         <h2 id="voice-heading">My Voice Matters</h2>
         <span class="planned">Planned capability</span>
-        <p>MaternalGuard is being designed to help mothers document concerns and communicate with their healthcare teams. Concern reporting and clinical follow-up are not available in this version.</p>
+        <p>Your concerns deserve attention. El Roi Maternal is designed around the importance of preserving your voice and supporting communication throughout your maternal healthcare journey. Future versions may support recording questions and concerns, keeping a record of patient-reported concerns, supporting communication with healthcare teams, and making follow-up steps easier to understand. These are planned capabilities and are not available in this version.</p>
       </section>
 
       <section aria-labelledby="care-heading">
         <h2 id="care-heading">Your Care. Your Voice.</h2>
-        <p class="intro">Future versions aim to help mothers:</p>
+        <p>The long-term vision is to support better visibility into maternal health communication and follow-up. Future product goals may include:</p>
         <ul>
-          <li>Document health concerns.</li>
-          <li>Communicate with their care teams.</li>
-          <li>Track responses and follow-up.</li>
-          <li>Access their maternal health information.</li>
+          <li>Concern acknowledgment.</li>
+          <li>Follow-up tracking.</li>
+          <li>Care coordination.</li>
+          <li>Visibility into documented next steps.</li>
         </ul>
-        <p>These are planned capabilities. This version displays available patient information and observations only.</p>
+        <p>These are future goals, not working features. This version displays available patient information and observations only.</p>
       </section>
 
       <section class="safety" aria-labelledby="safety-heading">
         <h2 id="safety-heading">A note about your care</h2>
-        <p>MaternalGuard provides access to health information available in your record. It does not diagnose medical conditions or replace professional medical advice, and it is not continuously monitored by healthcare professionals. If you are experiencing severe or urgent symptoms, seek immediate medical attention rather than waiting for an application response.</p>
+        <p>El Roi Maternal is an informational health application and does not provide medical diagnoses or replace professional medical care. Information displayed depends on the connected health record and may not reflect your complete health status. The application is not continuously monitored. If you experience severe or urgent symptoms, seek immediate medical attention rather than waiting for an application response.</p>
       </section>
       <p><a href="./" id="sign-out">Sign out</a></p>
     </div>
     <p id="page-error" class="status error" role="alert" hidden></p>
   </main>
-  <footer><small>MaternalGuard · Your Voice. Your Health. Your Follow-Up.</small></footer>
+  <footer><small>El Roi Maternal · Seen. Heard. Supported.</small></footer>
 
   <script>
     var params = new URLSearchParams(location.search);
@@ -289,11 +291,13 @@
 
     // This reads Patient.birthDate to calculate the patient's age in years or show Not recorded.
     function formatAge(birthDate) {
-      if (!birthDate) return "Not recorded";
+      if (!birthDate || !/^\d{4}(-\d{2})?(-\d{2})?$/.test(birthDate)) return "Not recorded";
       var parts = birthDate.split("-");
       var year = Number(parts[0]);
       var month = Number(parts[1] || 1) - 1;
       var day = Number(parts[2] || 1);
+      var birthCheck = new Date(year, month, day);
+      if (birthCheck.getFullYear() !== year || birthCheck.getMonth() !== month || birthCheck.getDate() !== day) return "Not recorded";
       var today = new Date();
       var age = today.getFullYear() - year;
       if (today.getMonth() < month || (today.getMonth() === month && today.getDate() < day)) age -= 1;
@@ -323,3 +327,6 @@
   </script>
 </body>
 </html>
+
+
+
