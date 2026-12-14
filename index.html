@@ -183,14 +183,25 @@
     });
 
     // This reads Patient.name, gender and birthDate to show the signed-in patient's identity before results load.
-    function showPatient(patient) {
-      document.getElementById("signed-out").hidden = true;
-      document.getElementById("signed-in-content").hidden = false;
-      document.getElementById("patient-name").textContent = formatName(patient);
-      document.getElementById("patient-gender").textContent = patient.gender || "Not recorded";
-      document.getElementById("patient-birth-date").textContent = patient.birthDate || "Not recorded";
-      document.getElementById("patient-age").textContent = formatAge(patient.birthDate);
-    }
+    
+function showPatient(patient) {
+  // Hide the signed-out welcome screen.
+  document.getElementById("signed-out").hidden = true;
+
+  // Display the authorized patient's record.
+  document.getElementById("record").hidden = false;
+
+  // Display patient information.
+  document.getElementById("patient-section").hidden = false;
+
+  document.getElementById("identity-name").textContent = formatName(patient);
+  document.getElementById("identity-birthdate").textContent =
+    patient.birthDate || "Not recorded";
+  document.getElementById("identity-gender").textContent =
+    patient.gender || "Not recorded";
+  document.getElementById("identity-age").textContent =
+    formatAge(patient.birthDate);
+}
 
     // This requests only Observation records for the authorized patient and reads Bundle.entry.resource (or an individual Observation) for the requested codes.
     function loadObservations(client, patient) {
@@ -223,10 +234,17 @@
     // This processes Observation.code, component and valueQuantity fields to fill the five measurement rows or show the no-results message.
     function renderObservations(observations) {
       document.getElementById("loading").hidden = true;
-      if (!observations.length) {
-        document.getElementById("empty-state").hidden = false;
-        return;
-      }
+     if (!observations.length) {
+  document.getElementById("loading").hidden = true;
+  document.getElementById("maternal-section").hidden = false;
+
+  var status = document.getElementById("observation-status");
+  status.hidden = false;
+  status.textContent =
+    "No maternal vital-sign observations were found for this patient.";
+
+  return;
+}
       var panel = latestForCode(observations, "85354-9");
       var systolic = latestForCode(observations, "8480-6");
       var diastolic = latestForCode(observations, "8462-4");
@@ -354,12 +372,14 @@
     }
 
     // This displays an Observation request error while preserving the patient's identity on screen.
-    function showObservationError(message) {
-      document.getElementById("loading").hidden = true;
-      var node = document.getElementById("observation-error");
-      node.hidden = false;
-      node.textContent = message;
-    }
+   function showObservationError(message) {
+  document.getElementById("loading").hidden = true;
+  document.getElementById("maternal-section").hidden = false;
+
+  var node = document.getElementById("observation-status");
+  node.hidden = false;
+  node.textContent = message;
+}
 
     // This displays a plain-language error when SMART session restoration or Patient.read fails.
     function showPageError(message) {
