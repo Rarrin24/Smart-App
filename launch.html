@@ -91,13 +91,12 @@
       // Slot 2 is the patient id. Slot 5 (the 1) is skip_login, so the sandbox
       // does not show its 10-person dropdown.
     var launchOptions = [
-      3, "", "", "AUTO",
-      0, 0, 0,
+      3, patientId, "", "AUTO",
+      1, 0, 0,
       "", "", "", "", "", "", "",
       0, 1, ""
     ];
-
-  var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
+    var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
         + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
         + "/fhir";
 
@@ -131,4 +130,3 @@
   </script>
 </body>
 </html>
-
