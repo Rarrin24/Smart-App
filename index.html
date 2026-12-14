@@ -7,7 +7,7 @@
   <title>El Roi Maternal | Patient summary</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-   <style>
+  <style>
     :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #35434A; background: #F7F2E9; }
     * { box-sizing: border-box; }
     body { margin: 0; font-size: 1rem; line-height: 1.55; }
@@ -60,7 +60,7 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <div class="header-inner">
-      <p class="brand">El Roi Maternal</p>
+      <p class="brand">EL ROI MATERNAL</p>
       <p class="brand-message">Seen. Heard. Supported.</p>
       <p class="tagline">Your Voice. Your Health. Your Follow-Up.</p>
     </div>
@@ -68,13 +68,13 @@
   <main id="main-content">
     <section id="signed-out" aria-labelledby="welcome-heading">
       <h1 id="welcome-heading">Your patient summary</h1>
-     <p>Sign in to view information available in your connected health record.</p>
+      <p>Sign in to view information available in your connected health record.</p>
       <nav aria-label="Sign in and health check">
         <ul><li><a href="./launch.html">Sign in</a></li><li><a href="./health.html">Health check</a></li></ul>
       </nav>
     </section>
 
-     <div id="record" hidden>
+    <div id="record" hidden>
       <h1>Your patient summary</h1>
       <p id="loading" class="status" role="status">Loading your patient information and summary…</p>
       <p id="error" class="status error" role="alert" hidden></p>
@@ -94,21 +94,21 @@
         <p class="muted">These are recorded measurements from the connected health record. They are not diagnoses or risk assessments.</p>
         <p id="observation-status" class="status" role="status" hidden></p>
         <dl class="vital-grid">
-          <div class="measurement"><dt>Blood Pressure</dt><dd id="blood-pressure">Not recorded</dd></div>
-          <div class="measurement"><dt>Heart Rate</dt><dd id="heart-rate">Not recorded</dd></div>
-          <div class="measurement"><dt>Weight</dt><dd id="weight">Not recorded</dd></div>
-          <div class="measurement"><dt>Oxygen Saturation</dt><dd id="oxygen-saturation">Not recorded</dd></div>
-          <div class="measurement"><dt>Body Temperature</dt><dd id="body-temperature">Not recorded</dd></div>
+          <div class="vital-card"><dt>Blood pressure</dt><dd class="vital-value" id="vital-blood-pressure">Not recorded</dd></div>
+          <div class="vital-card"><dt>Heart rate</dt><dd class="vital-value" id="vital-heart-rate">Not recorded</dd></div>
+          <div class="vital-card"><dt>Weight</dt><dd class="vital-value" id="vital-weight">Not recorded</dd></div>
+          <div class="vital-card"><dt>Oxygen saturation</dt><dd class="vital-value" id="vital-oxygen">Not recorded</dd></div>
+          <div class="vital-card"><dt>Body temperature</dt><dd class="vital-value" id="vital-temperature">Not recorded</dd></div>
         </dl>
       </section>
-       
-  <section id="pregnancy-section" hidden aria-labelledby="pregnancy-heading">
+
+      <section id="pregnancy-section" hidden aria-labelledby="pregnancy-heading">
         <h2 id="pregnancy-heading">Pregnancy information recorded in your health record</h2>
         <p class="muted">Only observations found in the connected record appear here. A missing section does not mean there is no pregnancy history.</p>
         <ul id="pregnancy-list"></ul>
       </section>
 
-        <section aria-labelledby="summary-heading">
+      <section aria-labelledby="summary-heading">
         <h2 id="summary-heading">Patient summary</h2>
         <p class="notice"><strong>Document status:</strong> This app creates an IPS-inspired FHIR document. It has not been validated against the HL7 IPS profiles, so it is not represented as a conformant IPS.</p>
         <p id="summary-data-status" class="status" role="status" hidden></p>
@@ -136,7 +136,7 @@
       <p><a href="./" id="sign-out">Sign out</a></p>
     </div>
   </main>
-  <footer><small>El Roi Maternal · Seen. Heard. Supported.</small></footer>  
+  <footer><small>El Roi Maternal · Seen. Heard. Supported.</small></footer>
 
   <script>
     var params = new URLSearchParams(location.search);
@@ -709,3 +709,7 @@
 
 
 
+
+
+
+⋮⋮⋮⋮⋮⋮⋮⋮
