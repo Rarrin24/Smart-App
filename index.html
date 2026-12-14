@@ -623,7 +623,7 @@
       list.textContent = "";
       if (result.error) {
         appendListMessage(list, "Could not retrieve " + type + " information from the connected record.");
-      } else if (!result.items.length) {
+      } else if (!result.items?.length) {
         appendListMessage(list, "No " + type + " information was returned. This does not confirm that none exists.");
       } else {
         result.items.forEach(function (item) {
