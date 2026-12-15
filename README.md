@@ -15,7 +15,7 @@ A patient-facing SMART on FHIR application that brings selected maternal-health 
 | First URL to open | `https://rarrin24.github.io/Smart-App/launch.html` |
 | Sandbox / launcher | SMART Health IT Patient Browser and SMART Health IT R4 sandbox. The app supplies the launcher configuration. |
 | Patient browser configuration | `config=r4` |
-| Launch mode | Standalone patient launch; select a patient in the Patient Browser, then complete SMART authorization. |
+| Launch mode | Standalone patient launch (launch type, 3); select a patient in the Patient Browser, then complete SMART authorization. |
 | Client ID | `my_web_app` (public client ID configured in `launch.html`) |
 | Redirect URI | `https://rarrin24.github.io/Smart-App/index.html` |
 | FHIR version | R4 |
