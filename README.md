@@ -162,7 +162,7 @@ The current implementation places the decryption key in the shareable link. Ther
 
 ## Requirement 6: “Kill the Clipboard” feature
 
-**Not applicable.** This project does not implement a separate feature identified as “Kill the Clipboard.” Its related portability concept is the consent-gated SMART Health Link demonstration, which creates a shareable link and QR code for the generated patient-summary document.
+**Applicable.** El Roi Maternal demonstrates the goals of the CMS "Kill the Clipboard" initiative by providing patients with a way to access, organize, and share available health information electronically rather than relying solely on manually completing medical history forms when transitioning between healthcare settings.
 
 ---
 
