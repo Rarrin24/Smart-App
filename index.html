@@ -128,6 +128,25 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+
+    .selection-panel { margin: 1rem 0 1.25rem; padding: 1.1rem; background: #F7F3FA; border: 1px solid #E7E0EA; border-radius: .85rem; box-shadow: none; }
+    .selection-panel h3 { color: var(--purple-deep); font-size: 1.15rem; }
+    .share-categories { margin: .8rem 0; padding: .8rem; border-color: #D8CEE5; }
+    .share-categories legend { padding: 0 .35rem; }
+    .share-choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .65rem; }
+    .share-choice { display: flex; min-width: 0; min-height: 4.35rem; align-items: flex-start; gap: .7rem; padding: .8rem; background: #fff; border: 1px solid #E7E0EA; border-radius: .7rem; cursor: pointer; }
+    .required-choice { background: #F3F0F5; cursor: default; }
+    .share-choice input { width: 1.2rem; height: 1.2rem; margin: .15rem 0 0; accent-color: #58486F; flex: 0 0 auto; }
+    .share-choice input:disabled { opacity: 1; }
+    .share-choice-copy { display: grid; gap: .12rem; min-width: 0; line-height: 1.35; }
+    .share-choice-copy strong { color: #39343D; }
+    .share-count { color: #625C65; font-size: .91rem; overflow-wrap: anywhere; }
+    .required-label { display: inline-block; margin-left: .2rem; padding: .08rem .4rem; border-radius: 999px; background: #EAE3F2; color: #58486F; font-size: .75rem; vertical-align: .08rem; }
+    .selection-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .secondary-button { background: #EAE3F2; color: #443650; }
+    .secondary-button:hover:not(:disabled) { background: #DCD1E9; }
+    .selection-summary { margin-top: .85rem; color: #39343D; font-weight: 700; }
+    .selection-message { padding: .7rem .9rem; background: #F1DED5; border-radius: .55rem; color: #4A3027; }
   </style>
 </head>
 <body>
@@ -214,6 +233,47 @@
         <p class="section-intro">Explore the information returned from your connected health record. Available details may not reflect your complete health history.</p>
         <p class="notice"><strong>Document status:</strong> This app creates an IPS-inspired FHIR document. It has not been validated against the HL7 IPS profiles, so it is not represented as a conformant IPS.</p>
         <p id="summary-data-status" class="status" role="status" hidden></p>
+
+        <section class="selection-panel" aria-labelledby="share-options-heading">
+          <h3 id="share-options-heading">Choose What to Include in Your Shareable Summary</h3>
+          <p class="muted">You control which available clinical categories are shared. Selecting a category includes all available records in that category; it does not remove information from your health record. Patient information is always included so the summary remains connected to you.</p>
+          <fieldset id="share-categories" class="share-categories">
+            <legend>Information categories</legend>
+            <div class="share-choice-grid">
+              <label class="share-choice required-choice" for="include-patient">
+                <input id="include-patient" type="checkbox" checked disabled>
+                <span class="share-choice-copy"><strong>Patient Information <span class="required-label">Required</span></strong><span id="count-patient" class="share-count">1 patient record</span></span>
+              </label>
+              <label class="share-choice" for="include-observations">
+                <input id="include-observations" type="checkbox" disabled data-share-type="Observation">
+                <span class="share-choice-copy"><strong>Vital Signs &amp; Maternal Health</strong><span id="count-observations" class="share-count">Checking available records…</span></span>
+              </label>
+              <label class="share-choice" for="include-conditions">
+                <input id="include-conditions" type="checkbox" disabled data-share-type="Condition">
+                <span class="share-choice-copy"><strong>Health Conditions</strong><span id="count-conditions" class="share-count">Checking available records…</span></span>
+              </label>
+              <label class="share-choice" for="include-allergies">
+                <input id="include-allergies" type="checkbox" disabled data-share-type="AllergyIntolerance">
+                <span class="share-choice-copy"><strong>Allergies &amp; Intolerances</strong><span id="count-allergies" class="share-count">Checking available records…</span></span>
+              </label>
+              <label class="share-choice" for="include-medications">
+                <input id="include-medications" type="checkbox" disabled data-share-type="MedicationRequest">
+                <span class="share-choice-copy"><strong>Medications</strong><span id="count-medications" class="share-count">Checking available records…</span></span>
+              </label>
+              <label class="share-choice" for="include-immunizations">
+                <input id="include-immunizations" type="checkbox" disabled data-share-type="Immunization">
+                <span class="share-choice-copy"><strong>Immunizations</strong><span id="count-immunizations" class="share-count">Checking available records…</span></span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="selection-actions">
+            <button id="select-all-share-categories" type="button" class="secondary-button">Select All Available</button>
+            <button id="clear-share-categories" type="button" class="secondary-button">Clear Optional Categories</button>
+          </div>
+          <p id="share-selection-summary" class="selection-summary" role="status" aria-live="polite"></p>
+          <p id="share-selection-message" class="selection-message" role="status" aria-live="polite" hidden></p>
+        </section>
+
         <div class="summary-grid">
           <div class="list-section" id="problems-section"><h3>Medical Conditions and Problems</h3><ul id="problems"></ul></div>
           <div class="list-section" id="allergies-section"><h3>Allergies and Intolerances</h3><ul id="allergies"></ul></div>
@@ -226,7 +286,7 @@
       <section id="sharing-section" aria-labelledby="share-heading">
         <p class="eyebrow">Share with your care team</p>
         <h2 id="share-heading">Share Your Health Summary</h2>
-        <p class="section-intro">Prepare a portable, IPS-inspired summary to support communication with another care team or facility.</p>
+        <p class="section-intro">Prepare a portable, IPS-inspired summary to support communication with another care team or facility. The summary is assembled from your selected categories when you create a link.</p>
         <p id="share-patient" class="muted"></p>
         <p class="notice">The link opens access to this generated health document. The current demonstration workflow encrypts the document, but the shareable link also carries its decryption key. Anyone who gets the link may be able to view the document. This app does not set a passcode or expiration, and the demo service's defaults have not been verified. Do not use this demonstration to share real patient information.</p>
         <fieldset>
@@ -278,18 +338,33 @@
       location.href = "./";
     });
 
-    document.getElementById("share-consent").addEventListener("change", function (event) {
-      document.getElementById("share").disabled = !event.currentTarget.checked || !summary;
+    document.getElementById("share-consent").addEventListener("change", updateShareButton);
+
+    document.getElementById("share-categories").addEventListener("change", function (event) {
+      if (event.target.matches("input[data-share-type]")) handleShareSelectionChange();
+    });
+
+    document.getElementById("select-all-share-categories").addEventListener("click", function () {
+      setAvailableShareCategories(true);
+    });
+
+    document.getElementById("clear-share-categories").addEventListener("click", function () {
+      setAvailableShareCategories(false);
     });
 
     document.getElementById("share").addEventListener("click", function () {
-      if (!summary || !document.getElementById("share-consent").checked) return;
+      var selection = getShareSelection();
+      var validationMessage = shareSelectionError(summary, selection);
+      if (!summary || !document.getElementById("share-consent").checked || validationMessage) {
+        if (validationMessage) document.getElementById("share-selection-message").textContent = validationMessage;
+        updateShareButton();
+        return;
+      }
       document.getElementById("share").disabled = true;
-      createHealthLink(summary).catch(function (error) {
+      clearShareOutput("");
+      createHealthLink(summary, selection).catch(function (error) {
         document.getElementById("share-status").textContent = errorMessage(error, "Could not create the link. Please try again.");
-      }).finally(function () {
-        document.getElementById("share").disabled = !document.getElementById("share-consent").checked;
-      });
+      }).finally(updateShareButton);
     });
 
     // This reads the authenticated client's Patient ID, calls Patient.read(), and requests only the resource types already used for the summary.
@@ -378,7 +453,7 @@
       return new RegExp("(?:^|/)Patient/" + escapedId + "(?:/_history/[^/]+)?$").test(reference) || reference === patientId;
     }
 
-    // This displays Patient demographics and the welcome name, then renders the existing patient-specific FHIR results.
+    // This displays Patient demographics and all dashboard data, then initializes share choices from the loaded FHIR resources.
     function showSummary(data) {
       document.getElementById("signed-out").hidden = true;
       document.getElementById("record").hidden = false;
@@ -401,7 +476,7 @@
       renderPregnancy(data.results);
       fillList("results", otherObservations(data.results.items), resultLine, "Observation");
       showSearchStatus(data);
-      document.getElementById("share").disabled = !document.getElementById("share-consent").checked;
+      renderShareOptions(data);
     }
 
     // This renders the latest coded Observation for each maternal vital sign and combines blood-pressure panel components with separate-observation fallbacks.
@@ -530,13 +605,142 @@
       });
     }
 
-    // This constructs the Health Link document from this page's authorized patient's summary, encrypts it, and uploads it through the existing demo service.
-    async function createHealthLink(data) {
+    // This reads loaded FHIR result counts, enables only categories with records, and selects the categories that are available.
+    function renderShareOptions(data) {
+      document.getElementById("count-patient").textContent = data.patient
+        ? "1 patient record available. Always included."
+        : "Patient information is unavailable.";
+      var options = [
+        { checkbox: "include-observations", count: "count-observations", result: data.results },
+        { checkbox: "include-conditions", count: "count-conditions", result: data.problems },
+        { checkbox: "include-allergies", count: "count-allergies", result: data.allergies },
+        { checkbox: "include-medications", count: "count-medications", result: data.medications },
+        { checkbox: "include-immunizations", count: "count-immunizations", result: data.immunizations }
+      ];
+      options.forEach(function (option) {
+        var checkbox = document.getElementById(option.checkbox);
+        var countNode = document.getElementById(option.count);
+        var result = option.result || { items: [], error: true };
+        var items = Array.isArray(result.items) ? result.items : [];
+        checkbox.disabled = items.length === 0;
+        checkbox.checked = items.length > 0;
+        if (!items.length && result.error) countNode.textContent = "Unavailable: records could not be loaded.";
+        else if (!items.length) countNode.textContent = "No records available.";
+        else {
+          countNode.textContent = items.length + (items.length === 1 ? " record available." : " records available.");
+          if (result.error || result.incomplete) countNode.textContent += " Some results may be incomplete.";
+        }
+      });
+      updateShareSelectionStatus();
+      updateShareButton();
+    }
+
+    // This reads the patient's checkbox choices while always including Patient so the shared summary stays identified.
+    function getShareSelection() {
+      return {
+        Patient: true,
+        Observation: document.getElementById("include-observations").checked && !document.getElementById("include-observations").disabled,
+        Condition: document.getElementById("include-conditions").checked && !document.getElementById("include-conditions").disabled,
+        AllergyIntolerance: document.getElementById("include-allergies").checked && !document.getElementById("include-allergies").disabled,
+        MedicationRequest: document.getElementById("include-medications").checked && !document.getElementById("include-medications").disabled,
+        Immunization: document.getElementById("include-immunizations").checked && !document.getElementById("include-immunizations").disabled
+      };
+    }
+
+    // This rejects an unidentified document, an empty clinical selection, or any selected category without loaded patient records.
+    function shareSelectionError(data, selection) {
+      if (!data || !data.patient || data.patient.id !== data.patientId) return "The authorized patient information is not available. Please sign in again.";
+      if (!selection || selection.Patient !== true) return "Patient information must remain included to identify this summary.";
+      var results = {
+        Observation: data.results,
+        Condition: data.problems,
+        AllergyIntolerance: data.allergies,
+        MedicationRequest: data.medications,
+        Immunization: data.immunizations
+      };
+      var selected = Object.keys(results).filter(function (type) { return selection[type] === true; });
+      if (!selected.length) return "Choose at least one available clinical category. Patient Information is always included.";
+      var unavailable = selected.some(function (type) {
+        return !results[type] || !Array.isArray(results[type].items) || results[type].items.length === 0;
+      });
+      if (unavailable) return "A selected category no longer has available records. Update your selection and try again.";
+      return "";
+    }
+
+    // This announces how many clinical categories are selected and explains when no optional category is selected.
+    function updateShareSelectionStatus() {
+      var ids = ["include-observations", "include-conditions", "include-allergies", "include-medications", "include-immunizations"];
+      var available = 0;
+      var selected = 0;
+      ids.forEach(function (id) {
+        var checkbox = document.getElementById(id);
+        if (checkbox.disabled) return;
+        available += 1;
+        if (checkbox.checked) selected += 1;
+      });
+      document.getElementById("share-selection-summary").textContent =
+        selected + " of " + available + " available clinical categories selected. Patient Information is always included.";
+      var message = document.getElementById("share-selection-message");
+      if (selected === 0) {
+        message.hidden = false;
+        message.textContent = "Select at least one available clinical category to create a useful shareable summary.";
+      } else {
+        message.hidden = true;
+        message.textContent = "";
+      }
+    }
+
+    // This enables the existing share button only after consent and a valid selection are present.
+    function updateShareButton() {
+      document.getElementById("share").disabled =
+        !summary || !document.getElementById("share-consent").checked || Boolean(shareSelectionError(summary, getShareSelection()));
+    }
+
+    // This clears an old link and QR after a category change; a link already saved elsewhere may remain accessible.
+    function clearShareOutput(message) {
+      var link = document.getElementById("share-link");
+      var qr = document.getElementById("qr");
+      var hadLink = Boolean(link.value);
+      link.value = "";
+      link.hidden = true;
+      qr.textContent = "";
+      qr.hidden = true;
+      document.getElementById("share-status").textContent = message || (hadLink
+        ? "Your selection changed. The previous link and QR code were cleared from this page. If you already saved or shared that link, it may remain accessible."
+        : "");
+    }
+
+    // This resets consent and clears a previously generated share result whenever the patient changes categories.
+    function handleShareSelectionChange() {
+      document.getElementById("share-consent").checked = false;
+      clearShareOutput();
+      updateShareSelectionStatus();
+      updateShareButton();
+    }
+
+    // This applies Select All or Clear Selection only to optional categories with available records.
+    function setAvailableShareCategories(checked) {
+      var ids = ["include-observations", "include-conditions", "include-allergies", "include-medications", "include-immunizations"];
+      var changed = false;
+      ids.forEach(function (id) {
+        var checkbox = document.getElementById(id);
+        if (!checkbox.disabled && checkbox.checked !== checked) {
+          checkbox.checked = checked;
+          changed = true;
+        }
+      });
+      if (changed) handleShareSelectionChange();
+    }
+
+    // This builds a fresh selected-category document for the authorized patient, encrypts only that Bundle, and uploads it through the existing demo service.
+    async function createHealthLink(data, selection) {
       if (!data || !data.patient || data.patient.id !== data.patientId) throw new Error("The summary patient no longer matches the authorized SMART patient.");
       var status = document.getElementById("share-status");
-      status.textContent = "Encrypting the patient summary…";
+      var validationMessage = shareSelectionError(data, selection);
+      if (validationMessage) throw new Error(validationMessage);
+      status.textContent = "Building and encrypting your selected summary…";
       var jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
-      var bundle = ipsBundle(data);
+      var bundle = ipsBundle(data, selection);
       var keyBytes = crypto.getRandomValues(new Uint8Array(32));
       var key = base64url(keyBytes);
       var token = await new jose.CompactEncrypt(new TextEncoder().encode(JSON.stringify(bundle)))
@@ -582,9 +786,11 @@
       });
     }
 
-    // This builds an IPS-inspired document Bundle from only resources in the signed-in patient's summary and leaves out unsupported empty clinical sections.
-    function ipsBundle(data) {
+    // This builds the IPS-inspired document from selected categories, always includes the authorized Patient, and references only included resources.
+    function ipsBundle(data, selection) {
       if (!data || !data.patient || data.patient.id !== data.patientId) throw new Error("Cannot build a summary for a different or unknown patient.");
+      var validationMessage = shareSelectionError(data, selection);
+      if (validationMessage) throw new Error(validationMessage);
       var patientEntry = makeDocumentEntry(data.patient, data.patientId, "Patient");
       var sourceGroups = [
         { title: "Problems", code: "11450-4", type: "Condition", set: data.problems.items },
@@ -594,7 +800,7 @@
         { title: "Vital signs", code: "8716-3", type: "Observation", set: data.results.items.filter(function (item) { return vitalCodes.some(function (code) { return hasLoinc(item.code, code); }); }) },
         { title: "Pregnancy information", code: "10162-6", type: "Observation", set: data.results.items.filter(isPregnancyObservation) },
         { title: "Other observation results", code: "30954-2", type: "Observation", set: otherObservations(data.results.items) }
-      ];
+      ].filter(function (group) { return selection[group.type] === true; });
       var allEntries = [patientEntry];
       var entriesBySource = {};
       var sections = [];
@@ -834,4 +1040,5 @@
   </script>
 </body>
 </html>
+
 
