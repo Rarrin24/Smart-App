@@ -6,6 +6,8 @@ A patient-facing SMART on FHIR application that brings selected maternal-health 
 - **Repository:** https://github.com/Rarrin24/Smart-App
 - **Brand:** Seen. Heard. Supported. — *Your Voice. Your Health. Your Follow-Up.*
 
+Maternal mortality and racial disparities remain significant public health concerns in the United States. According to the CDC's National Center for Health Statistics, 649 maternal deaths occurred in 2024. The maternal mortality rate among non-Hispanic Black women was 44.8 deaths per 100,000 live births, compared with 14.2 among non-Hispanic White women (Hoyert, 2026). El Roi Maternal was developed to demonstrate how health information interoperability can help patients access and share available maternal health information across healthcare settings.
+
 > **Demonstration only:** Use synthetic/test patients. This application is not a medical device, does not provide diagnoses or risk assessments, and is not approved for production use or real patient information. The generated document is IPS-inspired; formal HL7 IPS profile conformance has not been validated.
 
 ## Launch instructions
@@ -197,6 +199,7 @@ The current implementation places the decryption key in the shareable link. Ther
 - [SMART Health IT Patient Browser](https://patient-browser.smarthealthit.org/)
 - [fhirclient JavaScript library](https://github.com/smart-on-fhir/client-js)
 - [GitHub Pages documentation](https://docs.github.com/en/pages)
+- [Maternal Mortality Rates in the United States](https://www.cdc.gov/nchs/data/hestat/hestat113.htm)
 
 
 *El Roi Maternal — Seen. Heard. Supported.*
