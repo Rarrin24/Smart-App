@@ -234,7 +234,18 @@
         <p class="notice"><strong>Document status:</strong> This app creates an IPS-inspired FHIR document. It has not been validated against the HL7 IPS profiles, so it is not represented as a conformant IPS.</p>
         <p id="summary-data-status" class="status" role="status" hidden></p>
 
-        <section class="selection-panel" aria-labelledby="share-options-heading">
+        
+
+        <div class="summary-grid">
+          <div class="list-section" id="problems-section"><h3>Medical Conditions and Problems</h3><ul id="problems"></ul></div>
+          <div class="list-section" id="allergies-section"><h3>Allergies and Intolerances</h3><ul id="allergies"></ul></div>
+          <div class="list-section" id="medications-section"><h3>Medications</h3><ul id="medications"></ul></div>
+          <div class="list-section" id="immunizations-section"><h3>Immunizations</h3><ul id="immunizations"></ul></div>
+          <div class="list-section" id="results-section"><h3>Other Observations</h3><ul id="results"></ul></div>
+        </div>
+      </section>
+
+      <section class="selection-panel" aria-labelledby="share-options-heading">
           <h3 id="share-options-heading">Choose What to Include in Your Shareable Summary</h3>
           <p class="muted">You control which available clinical categories are shared. Selecting a category includes all available records in that category; it does not remove information from your health record. Patient information is always included so the summary remains connected to you.</p>
           <fieldset id="share-categories" class="share-categories">
@@ -273,15 +284,6 @@
           <p id="share-selection-summary" class="selection-summary" role="status" aria-live="polite"></p>
           <p id="share-selection-message" class="selection-message" role="status" aria-live="polite" hidden></p>
         </section>
-
-        <div class="summary-grid">
-          <div class="list-section" id="problems-section"><h3>Medical Conditions and Problems</h3><ul id="problems"></ul></div>
-          <div class="list-section" id="allergies-section"><h3>Allergies and Intolerances</h3><ul id="allergies"></ul></div>
-          <div class="list-section" id="medications-section"><h3>Medications</h3><ul id="medications"></ul></div>
-          <div class="list-section" id="immunizations-section"><h3>Immunizations</h3><ul id="immunizations"></ul></div>
-          <div class="list-section" id="results-section"><h3>Other Observations</h3><ul id="results"></ul></div>
-        </div>
-      </section>
 
       <section id="sharing-section" aria-labelledby="share-heading">
         <p class="eyebrow">Share with your care team</p>
@@ -1040,5 +1042,6 @@
   </script>
 </body>
 </html>
+
 
 
